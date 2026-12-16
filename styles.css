@@ -3601,3 +3601,23 @@ body:has(.site-header.is-menu-open, dialog[open]) .back-to-top { visibility: hid
   .human-page .footer-local { border: 0; padding: 0; }
   .human-page .footer-social { grid-column: 1; }
 }
+
+/* Homepage copy review: accommodate approved copy without changing the brand or layout system. */
+.human-home .home-hero-description + .home-hero-description { margin-top: 14px; }
+.human-home .home-section-heading { grid-template-columns: minmax(0, 1fr); }
+.human-home .home-about-intro + .home-about-intro { margin-top: 18px; }
+.human-home #a-level, .human-home #a-level-faq { scroll-margin-top: var(--hmt-header-clearance, 108px); }
+.human-home .home-faq-rates { padding-bottom: 18px; }
+.human-home .home-faq-rates > p { padding-bottom: 12px; }
+.human-home .home-faq-rates table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem; }
+.human-home .home-faq-rates th, .human-home .home-faq-rates td { padding: 9px 6px; text-align: left; border-bottom: 1px solid var(--home-line); }
+.human-home .home-faq-rates th[scope="row"] { font-weight: 600; }
+.human-home .home-faq-rates td, .human-home .home-faq-rates th[scope="col"]:not(:first-child) { text-align: right; }
+@media (min-width: 1101px) {
+  .human-home .home-trust ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 511px) and (max-width: 1100px) {
+  .human-home .home-trust li:nth-child(4) { border-right: 0; }
+  .human-home .home-trust li:nth-child(3), .human-home .home-trust li:nth-child(4) { border-bottom: 1px solid #ffffff2e; }
+  .human-home .home-trust li:nth-child(5) { padding-left: 0; }
+}
