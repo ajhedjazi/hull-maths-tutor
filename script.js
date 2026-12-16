@@ -473,3 +473,18 @@ if (enquiryForm) {
     }
   });
 }
+
+// Homepage visual enhancements: never hide content or affect navigation/forms.
+if (document.body.classList.contains("human-home") &&
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const homeReveal = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("home-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".home-section-heading, .home-service, .home-steps li, .home-quote, .home-guide .home-split, .home-faq .home-split, .home-enquiry .home-split")
+    .forEach((element) => homeReveal.observe(element));
+}
