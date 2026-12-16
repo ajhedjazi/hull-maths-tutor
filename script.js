@@ -488,3 +488,27 @@ if (document.body.classList.contains("human-home") &&
   document.querySelectorAll(".home-section-heading, .home-service, .home-steps li, .home-quote, .home-guide .home-split, .home-faq .home-split, .home-enquiry .home-split")
     .forEach((element) => homeReveal.observe(element));
 }
+
+// Homepage message length: the native maxlength works even without JavaScript.
+// Avoid announcing every keystroke to screen readers; announce only the limit.
+if (document.body.classList.contains("human-home")) {
+  const message = document.querySelector("#enquiry-message");
+  const counter = document.querySelector("[data-message-counter]");
+  const limitStatus = document.querySelector("[data-message-limit-status]");
+  if (message && counter && limitStatus && message.maxLength > 0) {
+    const formatNumber = new Intl.NumberFormat("en-GB");
+    const updateMessageCount = () => {
+      const count = message.value.length;
+      const limit = message.maxLength;
+      counter.textContent = `${formatNumber.format(count)} / ${formatNumber.format(limit)} characters`;
+      counter.classList.toggle("is-at-limit", count >= limit);
+      const status = count >= limit ? "Character limit reached." : "";
+      if (limitStatus.textContent !== status) limitStatus.textContent = status;
+      message.setCustomValidity(count > limit ? "Please shorten your message to 1,000 characters or fewer." : "");
+    };
+    message.addEventListener("input", updateMessageCount);
+    message.form?.addEventListener("reset", () => window.requestAnimationFrame(updateMessageCount));
+    window.addEventListener("pageshow", updateMessageCount);
+    updateMessageCount();
+  }
+}
