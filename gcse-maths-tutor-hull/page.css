@@ -1,0 +1,100 @@
+/* GCSE review — reuse the approved homepage theme and components. All new
+   layout rules are confined to this route; homepage and other pages unchanged. */
+.gcse-page .breadcrumbs {
+  background: var(--home-paper);
+  color: var(--color-text-muted);
+  border: 0;
+  padding: 9px 0;
+  font-size: .85rem;
+}
+.gcse-page .breadcrumbs li + li::before { color: var(--color-text-muted); }
+.gcse-page .breadcrumbs a { color: var(--color-primary-base); text-decoration: underline; text-underline-offset: 4px; }
+.gcse-page .breadcrumbs a:hover { color: var(--color-interactive); }
+.gcse-page .nav-links a[aria-current="page"] { color: var(--color-interactive); font-weight: 800; }
+.gcse-page .gcse-hero { display: block; }
+.gcse-page .gcse-hero-copy {
+  text-align: center;
+  padding-block: clamp(30px, 4.6vw, 68px) clamp(45px, 5.8vw, 80px);
+}
+.gcse-page .gcse-hero h1 {
+  max-width: 20ch;
+  margin: 0 auto 22px;
+  text-wrap: balance;
+}
+.gcse-page .gcse-hero .home-hero-description { margin-inline: auto; max-width: 55ch; }
+.gcse-page .gcse-hero .button-row { justify-content: center; }
+.gcse-page .home-approach { border-bottom: 1px solid var(--home-line); }
+.gcse-page .gcse-audience { background: var(--home-pale); }
+.gcse-page .gcse-audience-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 46px);
+}
+.gcse-page .gcse-audience-list article {
+  border-top: 2px solid var(--color-primary-base);
+  padding-top: clamp(14px, 2vw, 24px);
+  min-width: 0;
+}
+.gcse-page .gcse-audience-list h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  color: var(--color-primary-base);
+  margin-bottom: 10px;
+}
+.gcse-page .gcse-audience-list p { font-size: 1.06rem; line-height: 1.65; color: var(--color-text-muted); }
+.gcse-page .gcse-prices { background: var(--home-paper); border-bottom: 1px solid var(--home-line); }
+.gcse-page .gcse-prices .home-section-heading { text-align: center; }
+.gcse-page .gcse-prices .home-section-heading h2 { margin-inline: auto; }
+.gcse-page .gcse-price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 26px);
+  max-width: 760px;
+  margin: 0 auto;
+}
+.gcse-page .gcse-price-card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: clamp(18px, 3vw, 35px) 12px;
+  min-width: 0;
+  min-height: 174px;
+  border-top: 4px solid var(--color-accent-spark);
+  border-radius: 4px;
+  background: var(--color-primary-base);
+  color: #fff;
+  text-align: center;
+}
+.gcse-page .gcse-price-card h3 {
+  color: #fff;
+  font: 650 clamp(1rem, 1.5vw, 1.2rem)/1.4 "Inter", "HMT Inter Fallback", Arial, sans-serif;
+}
+.gcse-page .gcse-amount { display: grid; gap: 4px; }
+.gcse-page .gcse-amount strong {
+  color: var(--color-accent-spark);
+  font-size: clamp(2.25rem, 4.7vw, 3.5rem);
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+}
+.gcse-page .gcse-amount span { font-size: .95rem; color: #fff; }
+.gcse-page .gcse-travel { max-width: 760px; margin: 16px auto 0; text-align: center; font-size: .96rem; color: var(--color-text-muted); }
+.gcse-page .gcse-pricing-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 22px auto 0; }
+.gcse-page .gcse-pricing-actions .button { white-space: normal; text-align: center; }
+.gcse-page .gcse-pricing-actions .home-link { font-weight: 600; text-align: center; justify-content: center; }
+.gcse-page .gcse-enquire-end { display: flex; justify-content: center; margin-top: clamp(24px, 4vw, 48px); }
+@media (max-width: 820px) {
+  .gcse-page .gcse-audience-list { grid-template-columns: 1fr; gap: 20px; }
+  .gcse-page .gcse-audience-list article { padding-top: 16px; }
+}
+@media (max-width: 510px) {
+  .gcse-page .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gcse-page .gcse-hero-copy { padding-block: 22px 38px; }
+  .gcse-page .gcse-hero h1 { font-size: clamp(2.3rem, 9.4vw, 3rem); margin-bottom: 16px; }
+  .gcse-page .gcse-hero .home-hero-description { max-width: 36ch; }
+  .gcse-page .gcse-audience-list p { font-size: 1rem; }
+  .gcse-page .gcse-price-card { min-height: 150px; }
+  .gcse-page .gcse-pricing-actions .button, .gcse-page .gcse-enquire-end .button { width: 100%; min-height: 50px; }
+}
+@media (max-width: 350px) {
+  .gcse-page .gcse-price-grid { grid-template-columns: 1fr; }
+}
