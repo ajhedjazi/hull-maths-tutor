@@ -99,6 +99,13 @@ const initialiseNavigation = () => {
   ]);
   const requestedService = serviceSelections.get(new URLSearchParams(location.search).get("service"));
   if (serviceSelect && requestedService) serviceSelect.value = requestedService;
+  const enquiryMessage = enquiryForm?.querySelector('textarea[name="message"]');
+  if (!serviceSelect && requestedService && enquiryMessage && !enquiryMessage.value.trim()) {
+    enquiryMessage.value = `I'd like to enquire about ${requestedService}.`;
+  }
+  if (location.hash === "#a-level-faq") {
+    document.getElementById("a-level-faq")?.setAttribute("open", "");
+  }
   const siteHeader = document.querySelector(".human-site .site-header");
   const menuToggle = siteHeader?.querySelector(".home-menu-toggle");
   const navigation = siteHeader?.querySelector("#home-navigation");
@@ -156,6 +163,10 @@ const initialiseNavigation = () => {
     document.querySelectorAll('.human-site a[href^="#"]').forEach((link) => {
       link.addEventListener("click", (event) => {
         const target = document.querySelector(link.getAttribute("href"));
+        if (target instanceof HTMLDetailsElement) {
+          target.open = true;
+          target.querySelector("summary")?.focus({ preventScroll: true });
+        }
         if (target && !event.defaultPrevented) {
           event.preventDefault();
           target.scrollIntoView({
